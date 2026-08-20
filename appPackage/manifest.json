@@ -14,12 +14,12 @@
         "outline": "outline.png"
     },
     "name": {
-        "short": "work_request_agent${{APP_NAME_SUFFIX}}",
-        "full": "Full name for work_request_agent"
+        "short": "업무 요청 도우미${{APP_NAME_SUFFIX}}",
+        "full": "사내 업무 요청 접수 도우미"
     },
     "description": {
-        "short": "Short description for work_request_agent",
-        "full": "Full description for work_request_agent"
+        "short": "업무 요청에 필요한 정보를 안내합니다.",
+        "full": "사내 업무 요청 접수에 필요한 제목, 내용, 완료 희망일을 안내하고 요청 내용을 정리하는 실습용 에이전트입니다."
     },
     "accentColor": "#FFFFFF",
     "supportsChannelFeatures": "tier1",
