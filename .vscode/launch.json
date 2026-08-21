@@ -11,8 +11,9 @@
                 "hidden": true
             },
             "internalConsoleOptions": "neverOpen",
+            "runtimeExecutable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+            "userDataDir": "${workspaceFolder}/.localConfigs/edge-copilot-local",
             "runtimeArgs": [
-                "--remote-debugging-port=9222",
                 "--no-first-run"
             ]
         },
@@ -26,8 +27,8 @@
                 "hidden": true
             },
             "internalConsoleOptions": "neverOpen",
+            "userDataDir": "${workspaceFolder}/.localConfigs/chrome-copilot-local",
             "runtimeArgs": [
-                "--remote-debugging-port=9223",
                 "--no-first-run"
             ]
         },
@@ -41,8 +42,9 @@
                 "order": 1
             },
             "internalConsoleOptions": "neverOpen",
+            "runtimeExecutable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+            "userDataDir": "${workspaceFolder}/.localConfigs/edge-copilot-preview",
             "runtimeArgs": [
-                "--remote-debugging-port=9224",
                 "--no-first-run"
             ]
         },
@@ -56,8 +58,8 @@
                 "order": 2
             },
             "internalConsoleOptions": "neverOpen",
+            "userDataDir": "${workspaceFolder}/.localConfigs/chrome-copilot-preview",
             "runtimeArgs": [
-                "--remote-debugging-port=9225",
                 "--no-first-run"
             ]
         }

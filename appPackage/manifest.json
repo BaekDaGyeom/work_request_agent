@@ -15,7 +15,7 @@
     },
     "name": {
         "short": "work-request-agent${{APP_NAME_SUFFIX}}",
-        "full": "사내 업무 요청 접수 도우미"
+        "full": "Work Request Agent${{APP_NAME_SUFFIX}}"
     },
     "description": {
         "short": "업무 요청에 필요한 정보를 안내합니다.",
