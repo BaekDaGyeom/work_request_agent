@@ -20,6 +20,16 @@
             "text": "Register a work request"
         }
     ],
+    "capabilities": [
+        {
+            "name": "OneDriveAndSharePoint",
+            "items_by_url": [
+                {
+                    "url": "https://dexconsultingnet.sharepoint.com/sites/Test_BDG/Shared%20Documents/%EB%AC%B8%EC%84%9C/%EC%97%85%EB%AC%B4_%EC%9A%94%EC%B2%AD_%EA%B0%80%EC%9D%B4%EB%93%9C_Knowledge_%EC%83%98%ED%94%8C.docx"
+                }
+            ]
+        }
+    ],
     "actions": [
         {
             "id": "action_1",
