@@ -14,7 +14,7 @@
         "outline": "outline.png"
     },
     "name": {
-        "short": "업무 요청 도우미${{APP_NAME_SUFFIX}}",
+        "short": "work-request-agent${{APP_NAME_SUFFIX}}",
         "full": "사내 업무 요청 접수 도우미"
     },
     "description": {

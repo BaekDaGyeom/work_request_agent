@@ -17,6 +17,26 @@ provision:
     writeToEnvironmentFile:
       teamsAppId: TEAMS_APP_ID
 
+  # Register the Power Automate SAS signature as a query API key and bind it
+  # to this environment's Teams app.
+  - uses: apiKey/register
+    with:
+      name: PowerAutomateSignature
+      primaryClientSecret: ${{SECRET_POWER_AUTOMATE_SIG}}
+      appId: ${{TEAMS_APP_ID}}
+      apiSpecPath: ./appPackage/apiSpecificationFile/openapi.yaml
+    writeToEnvironmentFile:
+      registrationId: POWER_AUTOMATE_API_KEY_REGISTRATION_ID_V2
+
+  # Keep an existing registration synchronized with the current app ID,
+  # OpenAPI server URL, and API key definition.
+  - uses: apiKey/update
+    with:
+      name: PowerAutomateSignature
+      appId: ${{TEAMS_APP_ID}}
+      apiSpecPath: ./appPackage/apiSpecificationFile/openapi.yaml
+      registrationId: ${{POWER_AUTOMATE_API_KEY_REGISTRATION_ID_V2}}
+
   # Build app package with latest env value
   - uses: teamsApp/zipAppPackage
     with:

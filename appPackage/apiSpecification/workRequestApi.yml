@@ -1,0 +1,107 @@
+openapi: 3.0.1
+info:
+  title: WorkRequest
+  description: >-
+    Registers an internal work request by calling a Power Automate flow that uses
+    the When an HTTP request is received trigger. Use this API only when the user
+    wants to submit a work request and has provided a title, description, and due date.
+  version: 1.0.0
+
+servers:
+  - url: https://d6c556080f31eee3a46b69c87e1652.98.environment.api.powerplatform.com
+    description: Power Automate environment API endpoint
+
+paths:
+  /powerautomate/automations/direct/cu/12/workflows/9ffcdd952a4346a98dd1e3b28a01495e/triggers/manual/paths/invoke:
+    post:
+      operationId: createWorkRequest
+      summary: Register a work request
+      description: >-
+        Creates a work request through Power Automate. Call this operation only
+        after the user explicitly asks to register the request and all three
+        required values are available. Do not call it for general questions,
+        previews, or when title, description, or dueDate is missing.
+      x-openai-isConsequential: true
+      parameters:
+        - name: api-version
+          in: query
+          required: true
+          description: Power Automate HTTP trigger API version.
+          schema:
+            type: string
+            enum:
+              - '1'
+        - name: sp
+          in: query
+          required: true
+          description: Power Automate trigger permission scope.
+          schema:
+            type: string
+            enum:
+              - /triggers/manual/run
+        - name: sv
+          in: query
+          required: true
+          description: Power Automate trigger signature version.
+          schema:
+            type: string
+            enum:
+              - '1.0'
+      requestBody:
+        required: true
+        description: Required information for the work request.
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - title
+                - description
+                - dueDate
+              properties:
+                title:
+                  type: string
+                  description: >-
+                    The concise title of the work request provided by the user.
+                description:
+                  type: string
+                  description: >-
+                    The detailed work request content provided by the user,
+                    including the requested task and expected result.
+                dueDate:
+                  type: string
+                  description: >-
+                    The requested completion date provided by the user. Send the
+                    value as a string, preferably in YYYY-MM-DD format.
+      responses:
+        '200':
+          description: The Power Automate flow accepted and processed the work request.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    description: Indicates whether the request was accepted successfully.
+                  message:
+                    type: string
+                    description: A message describing the result of the operation.
+                  requestId:
+                    type: string
+                    description: The identifier of the registered work request, if returned.
+        '202':
+          description: The Power Automate flow accepted the work request for processing.
+        '400':
+          description: The request body is missing a required value or is invalid.
+        '500':
+          description: The Power Automate flow failed to process the work request.
+      security:
+        - PowerAutomateSignature: []
+
+components:
+  securitySchemes:
+    PowerAutomateSignature:
+      type: apiKey
+      in: query
+      name: sig

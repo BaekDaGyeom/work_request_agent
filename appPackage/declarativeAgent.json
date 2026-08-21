@@ -1,21 +1,30 @@
 {
-    "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
     "version": "v1.8",
-    "name": "업무 요청 접수 도우미${{APP_NAME_SUFFIX}}",
+    "name": "Work Request Agent${{APP_NAME_SUFFIX}}",
     "description": "사내 업무 요청에 필요한 기본 정보를 안내하고 요청 내용을 정리하는 실습용 에이전트입니다.",
     "instructions": "$[file('instruction.txt')]",
     "conversation_starters": [
         {
-            "title": "업무 요청 등록",
-            "text": "업무 요청을 등록하고 싶어요."
+            "text": "업무 요청을 등록하고 싶어요.",
+            "title": "업무 요청 등록"
         },
         {
-            "title": "Agent 기능 안내",
-            "text": "이 Agent가 할 수 있는 일을 알려주세요."
+            "text": "이 Agent가 할 수 있는 일을 알려주세요.",
+            "title": "Agent 기능 안내"
         },
         {
-            "title": "필요 정보 확인",
-            "text": "업무 요청에 어떤 정보가 필요한가요?"
+            "text": "업무 요청에 어떤 정보가 필요한가요?",
+            "title": "필요 정보 확인"
+        },
+        {
+            "text": "Register a work request"
         }
-    ]
+    ],
+    "actions": [
+        {
+            "id": "action_1",
+            "file": "ai-plugin.json"
+        }
+    ],
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json"
 }

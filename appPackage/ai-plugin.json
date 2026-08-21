@@ -1,0 +1,32 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+    "schema_version": "v2.4",
+    "name_for_human": "WorkRequest",
+    "description_for_human": "Registers an internal work request by calling a Power Automate flow that uses the When an HTTP request is received trigger. Use this API only when the user wants to submit a work request and has provided a title, description, and due date.",
+    "description_for_model": "Registers an internal work request by calling a Power Automate flow that uses the When an HTTP request is received trigger. Use this API only when the user wants to submit a work request and has provided a title, description, and due date.",
+    "contact_email": "publisher-email@example.com",
+    "namespace": "workrequestagent",
+    "capabilities": {},
+    "functions": [
+        {
+            "name": "createWorkRequest",
+            "description": "Creates a work request through Power Automate. Call this operation only after the user explicitly asks to register the request and all three required values are available. Do not call it for general questions, previews, or when title, description, or dueDate is missing.",
+            "capabilities": {}
+        }
+    ],
+    "runtimes": [
+        {
+            "type": "OpenApi",
+            "auth": {
+                "type": "ApiKeyPluginVault",
+                "reference_id": "${{POWER_AUTOMATE_API_KEY_REGISTRATION_ID_V2}}"
+            },
+            "spec": {
+                "url": "apiSpecificationFile/openapi.yaml"
+            },
+            "run_for_functions": [
+                "createWorkRequest"
+            ]
+        }
+    ]
+}
